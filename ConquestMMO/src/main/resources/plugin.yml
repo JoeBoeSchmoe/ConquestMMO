@@ -1,0 +1,4 @@
+name: ConquestMMO
+version: '1.0'
+main: org.conquestPlugins.conquestMMO.ConquestMMO
+api-version: '1.21'
