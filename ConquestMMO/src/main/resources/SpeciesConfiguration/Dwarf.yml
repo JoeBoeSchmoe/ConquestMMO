@@ -1,0 +1,48 @@
+# =========================================================
+# ⛏️ ConquestMMO - Dwarf.yml
+# Defines the Dwarf species.
+#
+# Dwarves are exceptional miners and master forgers with a
+# talent for cooking. Their stocky build comes at the cost
+# of speed, agility, stamina, and magical aptitude.
+# =========================================================
+
+species:
+
+  # =======================================================
+  # 🏷️ General
+  # =======================================================
+
+  type: DWARF
+
+  # =======================================================
+  # 📈 Skill Multipliers
+  # =======================================================
+  # 1.25 = 25% stronger
+  # 1.00 = Neutral
+  # 0.75 = 25% weaker
+  # =======================================================
+
+  attributes:
+
+    mining: 1.40
+    woodcutting: 0.80
+    speed: 0.90
+    strength: 0.95
+    swimming: 0.95
+    stamina: 0.90
+    durability: 1.10
+    agility: 0.90
+    mana-affinity: 0.90
+    forging: 1.30
+    cooking: 1.15
+
+  # =======================================================
+  # 🔘 Passive Species Traits
+  # =======================================================
+
+  traits:
+
+    can-be-in-sun: true
+    aqua-breathing: false
+    water-mining: false

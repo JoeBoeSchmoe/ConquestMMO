@@ -1,0 +1,49 @@
+# =========================================================
+# 🌊 ConquestMMO - Atlantian.yml
+# Defines the Atlantian species.
+#
+# Atlantians are masters of the sea, thriving underwater
+# where others struggle. Their aquatic lifestyle makes
+# them poor craftsmen on land, particularly in forging
+# and cooking.
+# =========================================================
+
+species:
+
+  # =======================================================
+  # 🏷️ General
+  # =======================================================
+
+  type: ATLANTIAN
+
+  # =======================================================
+  # 📈 Skill Multipliers
+  # =======================================================
+  # 1.25 = 25% stronger
+  # 1.00 = Neutral
+  # 0.75 = 25% weaker
+  # =======================================================
+
+  attributes:
+
+    mining: 1.00
+    woodcutting: 0.80
+    speed: 1.00
+    strength: 1.00
+    swimming: 1.25
+    stamina: 1.00
+    durability: 1.00
+    agility: 1.00
+    mana-affinity: 1.00
+    forging: 0.50
+    cooking: 0.60
+
+  # =======================================================
+  # 🔘 Passive Species Traits
+  # =======================================================
+
+  traits:
+
+    can-be-in-sun: true
+    aqua-breathing: true
+    water-mining: true

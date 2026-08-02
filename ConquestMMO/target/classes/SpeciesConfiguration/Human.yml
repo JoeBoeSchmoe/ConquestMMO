@@ -1,0 +1,47 @@
+# =========================================================
+# 🧬 ConquestMMO - Human.yml
+# Defines the Human species.
+#
+# Humans are the neutral baseline species.
+# Every multiplier defaults to 1.0 unless otherwise specified.
+# =========================================================
+
+species:
+
+  # =======================================================
+  # 🏷️ General
+  # =======================================================
+
+  type: HUMAN
+
+  # =======================================================
+  # 📈 Skill Multipliers
+  # =======================================================
+  # 1.25 = 25% stronger
+  # 1.00 = Neutral
+  # 0.75 = 25% weaker
+  # =======================================================
+
+  attributes:
+
+    mining: 1.0
+    woodcutting: 1.0
+    speed: 1.0
+    strength: 1.0
+    swimming: 1.0
+    stamina: 1.0
+    durability: 1.0
+    agility: 1.0
+    mana-affinity: 1.0
+    forging: 1.0
+    cooking: 1.25
+
+  # =======================================================
+  # 🔘 Passive Species Traits
+  # =======================================================
+
+  traits:
+
+    can-be-in-sun: true
+    aqua-breathing: false
+    water-mining: false

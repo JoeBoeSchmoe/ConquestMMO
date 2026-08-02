@@ -1,0 +1,49 @@
+# =========================================================
+# 🧛 ConquestMMO - Vampire.yml
+# Defines the Vampire species.
+#
+# Vampires are powerful nocturnal beings with exceptional
+# stamina, agility, resilience, and magical affinity.
+# Their greatest weakness is their inability to survive
+# direct sunlight.
+# =========================================================
+
+species:
+
+  # =======================================================
+  # 🏷️ General
+  # =======================================================
+
+  type: VAMPIRE
+
+  # =======================================================
+  # 📈 Skill Multipliers
+  # =======================================================
+  # 1.25 = 25% stronger
+  # 1.00 = Neutral
+  # 0.75 = 25% weaker
+  # =======================================================
+
+  attributes:
+
+    mining: 1.00
+    woodcutting: 1.00
+    speed: 1.00
+    strength: 1.10
+    swimming: 1.00
+    stamina: 1.25
+    durability: 1.10
+    agility: 1.15
+    mana-affinity: 1.30
+    forging: 1.00
+    cooking: 1.00
+
+  # =======================================================
+  # 🔘 Passive Species Traits
+  # =======================================================
+
+  traits:
+
+    can-be-in-sun: false
+    aqua-breathing: false
+    water-mining: false

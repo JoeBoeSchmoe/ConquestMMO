@@ -1,0 +1,48 @@
+# =========================================================
+# 🧝 ConquestMMO - Elf.yml
+# Defines the Elf species.
+#
+# Elves excel in speed, agility, woodcutting, stamina,
+# and mana affinity, but are less durable and less suited
+# to mining and forging.
+# =========================================================
+
+species:
+
+  # =======================================================
+  # 🏷️ General
+  # =======================================================
+
+  type: ELF
+
+  # =======================================================
+  # 📈 Skill Multipliers
+  # =======================================================
+  # 1.25 = 25% stronger
+  # 1.00 = Neutral
+  # 0.75 = 25% weaker
+  # =======================================================
+
+  attributes:
+
+    mining: 0.90
+    woodcutting: 1.25
+    speed: 1.25
+    strength: 1.00
+    swimming: 1.00
+    stamina: 1.20
+    durability: 0.75
+    agility: 1.15
+    mana-affinity: 1.30
+    forging: 0.75
+    cooking: 1.00
+
+  # =======================================================
+  # 🔘 Passive Species Traits
+  # =======================================================
+
+  traits:
+
+    can-be-in-sun: true
+    aqua-breathing: false
+    water-mining: false

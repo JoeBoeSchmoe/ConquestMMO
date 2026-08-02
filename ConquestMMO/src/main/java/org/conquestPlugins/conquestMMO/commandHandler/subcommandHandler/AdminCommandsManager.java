@@ -1,6 +1,7 @@
 package org.conquestPlugins.conquestMMO.commandHandler.subcommandHandler;
 
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 import org.conquestPlugins.conquestMMO.ConquestMMO;
 import org.conquestPlugins.conquestMMO.commandHandler.permissionHandler.PermissionManager;
 import org.conquestPlugins.conquestMMO.commandHandler.permissionHandler.PermissionModels;
@@ -35,7 +36,7 @@ public final class AdminCommandsManager {
         return switch (subcommand) {
             case "help" -> handleHelp(sender, args);
             case "reload" -> handleReload(sender);
-
+            case "gui" -> handleGui(sender);
             /*
              * ============================================================
              * 🧪 Temporary GUI Testing
@@ -128,6 +129,28 @@ public final class AdminCommandsManager {
      * }
      * ============================================================
      */
+
+    private static boolean handleGui(CommandSender sender) {
+          if (!PermissionManager.has(sender, PermissionModels.ADMIN_BASE)) {
+              MessageResponseManager.send(sender, GeneralMessageModels.NO_PERMISSION);
+              return true;
+          }
+
+          if (!(sender instanceof Player player)) {
+              MessageResponseManager.send(sender, GeneralMessageModels.NOT_PLAYER);
+              return true;
+          }
+
+          ConquestMMO plugin = ConquestMMO.getInstance();
+
+          if (plugin == null || plugin.getOpenGUIManager() == null) {
+              MessageResponseManager.send(sender, AdminMessageModels.USAGE_HINT);
+              return true;
+         }
+
+          plugin.getOpenGUIManager().openExampleMenu(player);
+          return true;
+    }
 
     /**
      * Parses optional page number from:

@@ -1,0 +1,49 @@
+# =========================================================
+# 🪓 ConquestMMO - Orc.yml
+# Defines the Orc species.
+#
+# Orcs are fearsome frontline warriors with unmatched
+# physical power and resilience. Their brute-force approach
+# comes at the cost of speed, agility, stamina, and magical
+# aptitude.
+# =========================================================
+
+species:
+
+  # =======================================================
+  # 🏷️ General
+  # =======================================================
+
+  type: ORC
+
+  # =======================================================
+  # 📈 Skill Multipliers
+  # =======================================================
+  # 1.25 = 25% stronger
+  # 1.00 = Neutral
+  # 0.75 = 25% weaker
+  # =======================================================
+
+  attributes:
+
+    mining: 1.10
+    woodcutting: 1.10
+    speed: 0.80
+    strength: 1.25
+    swimming: 0.90
+    stamina: 0.80
+    durability: 1.25
+    agility: 0.80
+    mana-affinity: 0.70
+    forging: 1.00
+    cooking: 1.00
+
+  # =======================================================
+  # 🔘 Passive Species Traits
+  # =======================================================
+
+  traits:
+
+    can-be-in-sun: true
+    aqua-breathing: false
+    water-mining: false

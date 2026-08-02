@@ -42,7 +42,7 @@ public final class ConquestMMO extends JavaPlugin {
         setupCommands();
         registerGUIListeners();
 
-        GUITimeoutManager.initialize();
+        // GUITimeoutManager.initialize();
         UpdateManager.initialize();
 
         // Future startup systems:
@@ -150,7 +150,7 @@ public final class ConquestMMO extends JavaPlugin {
         initializeGUIHandler();
         setupCommands();
 
-        GUITimeoutManager.initialize();
+        // GUITimeoutManager.initialize();
         UpdateManager.initialize();
 
         // Future reload systems:
