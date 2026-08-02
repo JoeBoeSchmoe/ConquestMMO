@@ -1,0 +1,153 @@
+# =====================================================
+# 🧩 ConquestMMO - ExampleGUI.yml
+# Purpose: Base static GUI format for plugins that use menus.
+# Reloadable through plugin reload logic when GUI loading is enabled.
+# =====================================================
+
+menu:
+  title: "<dark_gray>Example Menu"
+  rows: 6
+  filler: false
+
+  # 🔳 Background Filler Item
+  filler-item:
+    responseType: filler
+    material: GRAY_STAINED_GLASS_PANE
+    amount: 1
+    name: "<gray>"
+    lore: [ ]
+    enchanted: false
+    customData: { CustomModelData: 100 }
+
+  # 🔊 Reusable GUI Responses
+  # Buttons, navigation items, and filler items call these through responseType.
+  responses:
+
+    open:
+      sound: { type: UI_TOAST_IN, volume: 1.0, pitch: 1.2 }
+      particles: [ { type: CLOUD, count: 15, offset: [ 0.2, 0.5, 0.2 ], speed: 0.05 } ]
+      effects: [ ]
+      bossbar: { text: "", color: "BLUE", overlay: "PROGRESS", time: 0, progress: 1.0, flags: [ ] }
+      actionbar: { text: "<gray>Menu opened.", duration: 40 }
+      title: { text: "", subtitle: "", timings: { fadeIn: 10, stay: 30, fadeOut: 10 } }
+
+    filler:
+      sound: { type: BLOCK_NOTE_BLOCK_BASS, volume: 1.0, pitch: 0.8 }
+      particles: [ { type: CRIT, count: 8, offset: [ 0.15, 0.1, 0.15 ], speed: 0.05 } ]
+      effects: [ ]
+      bossbar: { text: "", color: "RED", overlay: "PROGRESS", time: 0, progress: 1.0, flags: [ ] }
+      actionbar: { text: "", duration: 0 }
+      title: { text: "", subtitle: "", timings: { fadeIn: 10, stay: 30, fadeOut: 10 } }
+
+    example-button:
+      sound: { type: UI_BUTTON_CLICK, volume: 1.0, pitch: 1.25 }
+      particles: [ { type: FIREWORK, count: 20, offset: [ 0.2, 0.4, 0.2 ], speed: 0.08 } ]
+      effects: [ ]
+      bossbar: { text: "", color: "BLUE", overlay: "PROGRESS", time: 0, progress: 1.0, flags: [ ] }
+      actionbar: { text: "<aqua>Example button clicked.", duration: 40 }
+      title: { text: "", subtitle: "", timings: { fadeIn: 10, stay: 30, fadeOut: 10 } }
+
+    page-previous:
+      sound: { type: UI_BUTTON_CLICK, volume: 1.0, pitch: 0.9 }
+      particles: [ { type: NOTE, count: 8, offset: [ 0.1, 0.1, 0.1 ], speed: 0.05 } ]
+      effects: [ ]
+      bossbar: { text: "", color: "GREEN", overlay: "PROGRESS", time: 0, progress: 1.0, flags: [ ] }
+      actionbar: { text: "<green>Previous page.", duration: 40 }
+      title: { text: "", subtitle: "", timings: { fadeIn: 10, stay: 30, fadeOut: 10 } }
+
+    page-next:
+      sound: { type: UI_BUTTON_CLICK, volume: 1.0, pitch: 1.1 }
+      particles: [ { type: NOTE, count: 8, offset: [ 0.1, 0.1, 0.1 ], speed: 0.05 } ]
+      effects: [ ]
+      bossbar: { text: "", color: "GREEN", overlay: "PROGRESS", time: 0, progress: 1.0, flags: [ ] }
+      actionbar: { text: "<green>Next page.", duration: 40 }
+      title: { text: "", subtitle: "", timings: { fadeIn: 10, stay: 30, fadeOut: 10 } }
+
+    exit:
+      sound: { type: BLOCK_CHEST_CLOSE, volume: 1.0, pitch: 1.0 }
+      particles: [ { type: LARGE_SMOKE, count: 10, offset: [ 0.1, 0.2, 0.1 ], speed: 0.01 } ]
+      effects: [ ]
+      bossbar: { text: "", color: "RED", overlay: "PROGRESS", time: 0, progress: 1.0, flags: [ ] }
+      actionbar: { text: "<gray>Menu closed.", duration: 40 }
+      title: { text: "", subtitle: "", timings: { fadeIn: 10, stay: 30, fadeOut: 10 } }
+
+    no-permission:
+      sound: { type: ENTITY_VILLAGER_NO, volume: 1.0, pitch: 1.0 }
+      particles: [ { type: ANGRY_VILLAGER, count: 10, offset: [ 0.3, 0.3, 0.3 ], speed: 0.01 } ]
+      effects: [ ]
+      bossbar: { text: "", color: "RED", overlay: "PROGRESS", time: 0, progress: 1.0, flags: [ ] }
+      actionbar: { text: "<red>You do not have permission to use that.", duration: 40 }
+      title: { text: "", subtitle: "", timings: { fadeIn: 10, stay: 30, fadeOut: 10 } }
+
+  # 🧪 Normal Menu Buttons
+  # The section key is the runtime button id.
+  buttons:
+    example:
+      enabled: true
+      permission: ""
+      responseType: example-button
+      noPermissionResponseType: no-permission
+      slot: 13
+      material: PAPER
+      amount: 1
+      name: "<aqua>Example Button"
+      lore:
+        - "<gray>This is the one normal button in this menu."
+        - "<white>Click to test GUI responses."
+      enchanted: true
+      customData: { CustomModelData: 2003 }
+
+  # ⏮ Navigation Bar
+  # The section key is the runtime navigation id.
+  # Slots are row-relative.
+  # Runtime converts them to:
+  # absolute slot = ((rows - 1) * 9) + slot
+  navigation:
+    enabled: true
+
+    previous:
+      enabled: true
+      responseType: page-previous
+      slot: 2
+      material: ARROW
+      amount: 1
+      name: "<yellow>⏪ Previous"
+      lore: [ "<gray>Go to the previous page." ]
+      enchanted: true
+      customData: { CustomModelData: 2001 }
+
+    exit:
+      enabled: true
+      responseType: exit
+      slot: 4
+      material: BARRIER
+      amount: 1
+      name: "<gray>Exit Menu"
+      lore: [ "<gray>Click to close this menu." ]
+      enchanted: false
+      customData: { CustomModelData: 2002 }
+
+    next:
+      enabled: true
+      responseType: page-next
+      slot: 6
+      material: ARROW
+      amount: 1
+      name: "<yellow>Next ⏩"
+      lore: [ "<gray>Go to the next page." ]
+      enchanted: true
+      customData: { CustomModelData: 2003 }
+
+# =====================================================
+# ✅ Notes
+# - All text fields support MiniMessage.
+# - menu.rows should be between 1 and 6.
+# - Button slots are absolute.
+# - Navigation slots are row-relative.
+# - buttons.<key> is the runtime button id.
+# - navigation.<key> is the runtime navigation id.
+# - responseType points to menu.responses.<key>.
+# - noPermissionResponseType points to menu.responses.<key>.
+# - filler-item.responseType controls feedback when filler slots are clicked.
+# - Empty permission values mean no permission is required.
+# =====================================================

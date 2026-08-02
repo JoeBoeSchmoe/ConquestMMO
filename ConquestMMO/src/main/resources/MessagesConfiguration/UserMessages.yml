@@ -1,0 +1,77 @@
+# =========================================================
+# 💬 ConquestMMO - UserMessages.yml
+# Player-facing user command messages.
+# Fully MiniMessage-compatible with hover, click, sounds,
+# particles, effects, bossbars, actionbars, and titles.
+# =========================================================
+
+# =========================================================
+# 🎨 Message Field Guide
+# =========================================================
+# text:          Main chat lines. Supports MiniMessage.
+# hover:         Hover text shown over the main message.
+# click:         Command/text/action used when clicking the message.
+# clickType:     NONE | RUN_COMMAND | SUGGEST_COMMAND | OPEN_URL | COPY_TO_CLIPBOARD
+# components:    Extra clickable/hoverable message parts.
+# prefix:        Whether to use the plugin chat prefix.
+# sound:         { type, volume, pitch }
+# particles:     [ { type, count, offset: [x, y, z], speed } ]
+# effects:       [ { type, amplifier, duration } ]
+# bossbar:       { text, color, overlay, time, progress, flags }
+# actionbar:     { text, duration }
+# title:         { text, subtitle, timings: { fadeIn, stay, fadeOut } }
+# =========================================================
+
+messages:
+
+  # 💡 USER - USAGE HINT
+  user-usage-hint:
+    text: [ "<gray>Use <yellow>/conquestmmo help</yellow> to get started." ]
+    hover: "<gray>View available user commands.</gray>"
+    click: "/conquestmmo help"
+    clickType: "SUGGEST_COMMAND"
+    components:
+      - text: "<aqua>[Open Help]</aqua>"
+        hover: "<gray>Click to suggest the help command.</gray>"
+        click: "/conquestmmo help"
+        clickType: "SUGGEST_COMMAND"
+        permission: "conquestmmo.user.help"
+    prefix: true
+    sound: { type: UI_BUTTON_CLICK, volume: 1.0, pitch: 1.0 }
+    particles: [ { type: ENCHANTMENT_TABLE, count: 4, offset: [0.2, 0.3, 0.2], speed: 0.01 } ]
+    effects: [ ]
+    bossbar: { text: "<yellow>Need Help?", color: "YELLOW", overlay: "PROGRESS", time: 60, progress: 0.5, flags: [ ] }
+    actionbar: { text: "<gray>Try /conquestmmo help.", duration: 60 }
+    title:
+      text: "<gold><bold>ConquestMMO Help</bold></gold>"
+      subtitle: "<gray>Try /conquestmmo help to get started."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # 📘 USER - HELP PAGE
+  user-help:
+    text:
+      - ""
+      - "<gray><bold>📘 ConquestMMO Help</bold>"
+      - ""
+    hover: "<gray>Click any command to autofill it.</gray>"
+    click: ""
+    clickType: "NONE"
+    components:
+      - text: " <white>/conquestmmo help <gray>- View this help menu"
+        hover: "<gray>Shows all player commands.</gray>"
+        click: "/conquestmmo help"
+        clickType: "SUGGEST_COMMAND"
+        permission: "conquestmmo.user.help"
+
+    prefix: false
+    sound: { type: UI_BUTTON_CLICK, volume: 1.0, pitch: 1.1 }
+    particles: [ { type: ENCHANTMENT_TABLE, count: 5, offset: [0.2, 0.3, 0.2], speed: 0.02 } ]
+    effects: [ ]
+    bossbar: { text: "<aqua>User Help Page", color: "BLUE", overlay: "PROGRESS", time: 60, progress: 1.0, flags: [ ] }
+    actionbar: { text: "<gray>You are viewing user commands.", duration: 60 }
+    title:
+      text: "<aqua><bold>ConquestMMO Help</bold></aqua>"
+      subtitle: "<gray>See available player commands."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+# End of UserMessages.yml

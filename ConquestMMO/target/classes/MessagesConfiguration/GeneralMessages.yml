@@ -1,0 +1,135 @@
+# =========================================================
+# 💬 ConquestMMO - GeneralMessages.yml
+# General player-facing messages used across the plugin.
+# Fully MiniMessage-compatible with hover, click, sounds,
+# particles, effects, bossbars, actionbars, and titles.
+# =========================================================
+
+# =========================================================
+# 🎨 Message Field Guide
+# =========================================================
+# text:          Main chat lines. Supports MiniMessage.
+# hover:         Hover text shown over the main message.
+# click:         Command/text/action used when clicking the message.
+# clickType:     NONE | RUN_COMMAND | SUGGEST_COMMAND | OPEN_URL | COPY_TO_CLIPBOARD
+# components:    Extra clickable/hoverable message parts.
+# prefix:        Whether to use the plugin chat prefix.
+# sound:         { type, volume, pitch }
+# particles:     [ { type, count, offset: [x, y, z], speed } ]
+# effects:       [ { type, amplifier, duration } ]
+# bossbar:       { text, color, overlay, time, progress, flags }
+# actionbar:     { text, duration }
+# title:         { text, subtitle, timings: { fadeIn, stay, fadeOut } }
+# =========================================================
+
+messages:
+
+  # ⛔ GENERAL - NOT A PLAYER
+  general-not-player:
+    text: [ "<red>This command can only be used in-game." ]
+    hover: "<gray>Console and command blocks cannot use this command.</gray>"
+    click: ""
+    clickType: "NONE"
+    components: [ ]
+    prefix: true
+    sound: { type: BLOCK_NOTE_BLOCK_BASS, volume: 1.0, pitch: 1.0 }
+    particles: [ { type: SMOKE_NORMAL, count: 3, offset: [0.1, 0.3, 0.1], speed: 0.01 } ]
+    effects: [ ]
+    bossbar: { text: "<red>Players Only", color: "RED", overlay: "PROGRESS", time: 60, progress: 1.0, flags: [ ] }
+    actionbar: { text: "<gray>This command must be used in-game.", duration: 60 }
+    title:
+      text: "<red><bold>Players Only</bold></red>"
+      subtitle: "<gray>This command must be used by a player."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # 🌀 GENERAL - UNKNOWN COMMAND
+  general-unknown-command:
+    text: [ "<red>Unknown command. Try <yellow>/conquestmmo help</yellow>." ]
+    hover: "<gray>This command was not recognized.</gray>"
+    click: "/conquestmmo help"
+    clickType: "SUGGEST_COMMAND"
+    components: [ ]
+    prefix: true
+    sound: { type: ENTITY_VILLAGER_NO, volume: 1.0, pitch: 1.0 }
+    particles: [ { type: SMOKE_LARGE, count: 5, offset: [0.2, 0.4, 0.2], speed: 0.01 } ]
+    effects: [ ]
+    bossbar: { text: "<red>Unknown Command", color: "RED", overlay: "PROGRESS", time: 60, progress: 1.0, flags: [ ] }
+    actionbar: { text: "<gray>Unknown command.", duration: 60 }
+    title:
+      text: "<red><bold>Unknown Command</bold></red>"
+      subtitle: "<gray>Try /conquestmmo help."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # ⏱️ GENERAL - COMMAND COOLDOWN
+  general-command-on-cooldown:
+    text: [ "<red>You are doing that too fast. Please wait." ]
+    hover: "<gray>Cooldown in progress. Try again shortly.</gray>"
+    click: ""
+    clickType: "NONE"
+    components: [ ]
+    prefix: true
+    sound: { type: BLOCK_NOTE_BLOCK_BASS, volume: 1.0, pitch: 0.9 }
+    particles: [ { type: SMOKE_NORMAL, count: 4, offset: [0.1, 0.2, 0.1], speed: 0.01 } ]
+    effects: [ ]
+    bossbar: { text: "<red>Cooldown Active", color: "RED", overlay: "PROGRESS", time: 60, progress: 1.0, flags: [ ] }
+    actionbar: { text: "<gray>Please wait before using that again.", duration: 60 }
+    title:
+      text: "<red><bold>Slow Down</bold></red>"
+      subtitle: "<gray>Please wait before using that again."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # ⏱️ GENERAL - GUI BUTTON COOLDOWN
+  general-gui-on-cooldown:
+    text: [ "<red>You are clicking GUI buttons too fast. Please wait." ]
+    hover: "<gray>GUI button cooldown in progress. Try again shortly.</gray>"
+    click: ""
+    clickType: "NONE"
+    components: [ ]
+    prefix: true
+    sound: { type: BLOCK_NOTE_BLOCK_BASS, volume: 1.0, pitch: 0.8 }
+    particles: [ { type: SMOKE_NORMAL, count: 4, offset: [ 0.1, 0.2, 0.1 ], speed: 0.01 } ]
+    effects: [ ]
+    bossbar: { text: "<red>GUI Cooldown", color: "RED", overlay: "PROGRESS", time: 60, progress: 1.0, flags: [ ] }
+    actionbar: { text: "<gray>Please wait before clicking another GUI button.", duration: 60 }
+    title:
+      text: "<red><bold>Slow Down</bold></red>"
+      subtitle: "<gray>Please wait before clicking another GUI button."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # ⏱️ GENERAL - INTERACTION COOLDOWN
+  general-interaction-on-cooldown:
+    text: [ "<red>You are interacting too fast. Please wait." ]
+    hover: "<gray>Interaction cooldown in progress. Try again shortly.</gray>"
+    click: ""
+    clickType: "NONE"
+    components: [ ]
+    prefix: true
+    sound: { type: BLOCK_NOTE_BLOCK_BASS, volume: 1.0, pitch: 0.8 }
+    particles: [ { type: SMOKE_NORMAL, count: 4, offset: [ 0.1, 0.2, 0.1 ], speed: 0.01 } ]
+    effects: [ ]
+    bossbar: { text: "<red>Interaction Cooldown", color: "RED", overlay: "PROGRESS", time: 60, progress: 1.0, flags: [ ] }
+    actionbar: { text: "<gray>Please wait before interacting again.", duration: 60 }
+    title:
+      text: "<red><bold>Slow Down</bold></red>"
+      subtitle: "<gray>Please wait before interacting again."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # 🚫 GENERAL - NO PERMISSION
+  general-no-permission:
+    text: [ "<red>You do not have permission to do that." ]
+    hover: "<gray>You are missing the required permission node.</gray>"
+    click: ""
+    clickType: "NONE"
+    components: [ ]
+    prefix: true
+    sound: { type: BLOCK_NOTE_BLOCK_BASS, volume: 1.0, pitch: 1.0 }
+    particles: [ { type: SMOKE_NORMAL, count: 4, offset: [0.1, 0.3, 0.1], speed: 0.01 } ]
+    effects: [ ]
+    bossbar: { text: "<red>Permission Denied", color: "RED", overlay: "PROGRESS", time: 60, progress: 1.0, flags: [ ] }
+    actionbar: { text: "<red>Permission denied.", duration: 60 }
+    title:
+      text: "<red><bold>Permission Denied</bold></red>"
+      subtitle: "<gray>You do not have access to this."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+# End of GeneralMessages.yml

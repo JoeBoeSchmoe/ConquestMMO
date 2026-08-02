@@ -1,0 +1,124 @@
+# =========================================================
+# 🛠️ ConquestMMO - AdminMessages.yml
+# Admin-facing command messages and configuration feedback.
+# Fully MiniMessage-compatible with hover, click, sounds,
+# particles, effects, bossbars, actionbars, and titles.
+# =========================================================
+
+# =========================================================
+# 🎨 Message Field Guide
+# =========================================================
+# text:          Main chat lines. Supports MiniMessage.
+# hover:         Hover text shown over the main message.
+# click:         Command/text/action used when clicking the message.
+# clickType:     NONE | RUN_COMMAND | SUGGEST_COMMAND | OPEN_URL | COPY_TO_CLIPBOARD
+# components:    Extra clickable/hoverable message parts.
+# prefix:        Whether to use the plugin chat prefix.
+# sound:         { type, volume, pitch }
+# particles:     [ { type, count, offset: [x, y, z], speed } ]
+# effects:       [ { type, amplifier, duration } ]
+# bossbar:       { text, color, overlay, time, progress, flags }
+# actionbar:     { text, duration }
+# title:         { text, subtitle, timings: { fadeIn, stay, fadeOut } }
+# =========================================================
+
+messages:
+
+  # 💡 ADMIN - USAGE HINT
+  admin-usage-hint:
+    text: [ "<gray>Use <yellow>/conquestmmo admin help</yellow> to view admin commands." ]
+    hover: "<gray>Shows available administrative tools.</gray>"
+    click: "/conquestmmo admin help"
+    clickType: "SUGGEST_COMMAND"
+    components:
+      - text: "<aqua>[Open Admin Help]</aqua>"
+        hover: "<gray>Click to suggest the admin help command.</gray>"
+        click: "/conquestmmo admin help"
+        clickType: "SUGGEST_COMMAND"
+        permission: "conquestmmo.admin.help"
+    prefix: true
+    sound: { type: UI_BUTTON_CLICK, volume: 1.0, pitch: 1.0 }
+    particles: [ { type: ENCHANTMENT_TABLE, count: 4, offset: [0.2, 0.4, 0.2], speed: 0.01 } ]
+    effects: [ ]
+    bossbar: { text: "<yellow>Admin Help Suggested", color: "YELLOW", overlay: "PROGRESS", time: 60, progress: 0.5, flags: [ ] }
+    actionbar: { text: "<gray>Use /conquestmmo admin help.", duration: 60 }
+    title:
+      text: "<gold><bold>Admin Help</bold></gold>"
+      subtitle: "<gray>Use /conquestmmo admin help to get started."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # 🛠️ ADMIN - HELP PAGE
+  admin-help:
+    text:
+      - ""
+      - "<gray><bold>🛠 ConquestMMO Admin Help</bold>"
+      - ""
+    hover: "<gray>Click any command to autofill it.</gray>"
+    click: ""
+    clickType: "NONE"
+    components:
+      - text: " <white>/conquestmmo admin help <gray>- View this admin help menu"
+        hover: "<gray>Shows all admin commands.</gray>"
+        click: "/conquestmmo admin help"
+        clickType: "SUGGEST_COMMAND"
+        permission: "conquestmmo.admin.help"
+
+      - text: " <white>/conquestmmo admin reload <gray>- Reload plugin configuration files"
+        hover: "<gray>Reloads config and message files.</gray>"
+        click: "/conquestmmo admin reload"
+        clickType: "SUGGEST_COMMAND"
+        permission: "conquestmmo.admin.reload"
+
+    prefix: false
+    sound: { type: UI_BUTTON_CLICK, volume: 1.0, pitch: 1.1 }
+    particles: [ { type: CRIT_MAGIC, count: 5, offset: [0.2, 0.3, 0.2], speed: 0.02 } ]
+    effects: [ ]
+    bossbar: { text: "<green>Admin Help Page", color: "GREEN", overlay: "PROGRESS", time: 60, progress: 1.0, flags: [ ] }
+    actionbar: { text: "<gray>You are viewing admin commands.", duration: 60 }
+    title:
+      text: "<gold><bold>ConquestMMO Admin</bold></gold>"
+      subtitle: "<gray>View admin tools and commands."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # 🔄 ADMIN - PLUGIN RELOADED
+  admin-plugin-reloaded:
+    text: [ "<green>ConquestMMO has been reloaded successfully." ]
+    hover: "<gray>Configuration files and reloadable systems were refreshed.</gray>"
+    click: ""
+    clickType: "NONE"
+    components: [ ]
+    prefix: true
+    sound: { type: ENTITY_EXPERIENCE_ORB_PICKUP, volume: 1.0, pitch: 1.2 }
+    particles: [ { type: FIREWORKS_SPARK, count: 6, offset: [0.2, 0.4, 0.2], speed: 0.02 } ]
+    effects: [ ]
+    bossbar: { text: "<green>✔ Plugin Reloaded", color: "GREEN", overlay: "PROGRESS", time: 60, progress: 1.0, flags: [ ] }
+    actionbar: { text: "<yellow>ConquestMMO reloaded.", duration: 60 }
+    title:
+      text: "<green><bold>Reload Successful</bold></green>"
+      subtitle: "<gray>Plugin files refreshed."
+      timings: { fadeIn: 10, stay: 40, fadeOut: 20 }
+
+  # 🔔 ADMIN - UPDATE AVAILABLE
+  admin-update-available:
+    text: [ "<yellow>A new ConquestMMO update is available: <gray>{current_version}</gray> <white>→</white> <green>{latest_version}</green>." ]
+    hover: "<gray>Click to open the update page.</gray>"
+    click: "{download_url}"
+    clickType: "OPEN_URL"
+    components:
+      - text: "<aqua>[Open Update Page]</aqua>"
+        hover: "<gray>Click to open the update/download page.</gray>"
+        click: "{download_url}"
+        clickType: "OPEN_URL"
+        permission: "conquestmmo.admin.notify.update"
+    prefix: true
+    sound: { type: ENTITY_EXPERIENCE_ORB_PICKUP, volume: 1.0, pitch: 1.2 }
+    particles: [ { type: FIREWORKS_SPARK, count: 6, offset: [0.2, 0.4, 0.2], speed: 0.02 } ]
+    effects: [ ]
+    bossbar: { text: "<yellow>Update Available", color: "YELLOW", overlay: "PROGRESS", time: 80, progress: 1.0, flags: [ ] }
+    actionbar: { text: "<yellow>ConquestMMO update available.", duration: 80 }
+    title:
+      text: "<gold><bold>Update Available</bold></gold>"
+      subtitle: "<gray>ConquestMMO {latest_version} has been released."
+      timings: { fadeIn: 10, stay: 50, fadeOut: 20 }
+
+# End of AdminMessages.yml

@@ -1,0 +1,142 @@
+# ===================================================
+# ⚔️ ConquestMMO - Configuration File
+# Controls global plugin behavior, world restrictions,
+# command aliases, external integrations, and GUI settings.
+# Reloadable at runtime using /conquestmmo reload.
+# ===================================================
+
+# ===================================================
+# 🎨 MiniMessage Formatting Guide
+# Used in supported text values such as prefixes,
+# names, lore, and configurable messages.
+# ===================================================
+# ✅ Color Tags: <red>, <green>, <yellow>, <white>, <gray>
+# ✅ Text Styles: <bold>, <italic>, <underlined>, <strikethrough>, <obfuscated>
+# ✅ Gradients: <gradient:#ff0000:#ffff00>text</gradient>
+# ✅ Hex Colors: <#34ebcf>, <#ffaa00>, etc.
+# ✅ Events: <hover:show_text:'hello'>hover me</hover>, <click:run_command:'/warp'>
+#
+# Full syntax: https://docs.advntr.dev/minimessage/format.html
+
+# ===================================================
+# ⚙️ GENERAL
+# Global plugin settings used by ConquestMMO.
+# ===================================================
+general:
+
+  # =================================================
+  # 🎨 Chat Prefix
+  # Prefix used before plugin messages.
+  # Supports MiniMessage.
+  # =================================================
+  chat-prefix: "<dark_gray>[<gold>ConquestMMO<dark_gray>]<gray> "
+
+  # =================================================
+  # 🌍 World Restrictions
+  # Controls whether plugin features are limited to
+  # specific worlds.
+  #
+  # enabled:
+  #   false → Plugin features work in all worlds.
+  #   true  → Plugin features only work in allowed-worlds.
+  # =================================================
+  world-restrictions:
+    enabled: false
+    allowed-worlds:
+      - world
+      - world_nether
+      - world_the_end
+  #     - custom_world
+
+  # =================================================
+  # 🧭 Command Aliases
+  # Aliases for the root plugin command.
+  # These should match plugin.yml.
+  # =================================================
+  command-aliases:
+    - conquestmmo
+    - cmmo
+    - mmo
+
+  # =================================================
+  # ⏱️ Cooldowns
+  # Basic anti-spam delays used by command, GUI,
+  # and interaction handlers.
+  #
+  # Time values are in milliseconds.
+  # 1000ms = 1 second
+  # =================================================
+  cooldowns:
+    command-delay-ms: 500
+    gui-delay-ms: 250
+    interaction-delay-ms: 250
+
+  # =================================================
+  # 🔔 Update Notifications
+  # Controls whether ConquestMMO checks for new
+  # versions and notifies administrators.
+  #
+  # version-url:
+  #   URL that returns the latest version as plain text.
+  #   Example Spigot format:
+  #   https://api.spigotmc.org/legacy/update.php?resource=123456
+  #
+  # download-url:
+  #   Optional page administrators can click to
+  #   download or review the update.
+  # =================================================
+  notify-update:
+    enabled: true
+    notify-on-join: true
+    check-interval-minutes: 60
+    version-url: ""
+    download-url: ""
+
+# ===================================================
+# 🔌 INTEGRATIONS
+# Optional external plugin hooks.
+# These only activate if the dependency is installed
+# and the matching setting is enabled.
+# ===================================================
+integrations:
+
+  # =================================================
+  # 📘 PlaceholderAPI
+  # Enables PlaceholderAPI parsing in supported text.
+  # =================================================
+  placeholderapi:
+    enabled: true
+
+  # =================================================
+  # 💰 Vault
+  # Enables economy, permission, and chat-provider hooks
+  # in systems that use Vault features.
+  # =================================================
+  vault:
+    enabled: true
+
+# ===================================================
+# 🧩 GUI
+# Global GUI behavior used by ConquestMMO inventory menus.
+# ===================================================
+gui:
+
+  # =================================================
+  # 🕒 Idle Timeout
+  # Automatically closes supported GUI menus if the
+  # player has not interacted with them.
+  #
+  # timeout-seconds:
+  #   0  → Disable idle timeout.
+  #   60 → Close the menu after 60 seconds without
+  #        supported GUI interaction.
+  #
+  # check-interval-seconds:
+  #   How often the GUI timeout task checks open menus.
+  # =================================================
+  idle-timeout:
+    enabled: true
+    timeout-seconds: 60
+    check-interval-seconds: 5
+
+# End of config.yml
