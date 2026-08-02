@@ -6,6 +6,7 @@ import org.conquestPlugins.conquestMMO.configurationHandler.configurationFiles.m
 import org.conquestPlugins.conquestMMO.configurationHandler.configurationFiles.messageFiles.GeneralMessagesFile;
 import org.conquestPlugins.conquestMMO.configurationHandler.configurationFiles.messageFiles.UserMessagesFile;
 import org.conquestPlugins.conquestMMO.configurationHandler.integrationFiles.PlaceHolderAPIManager;
+import org.conquestPlugins.conquestMMO.configurationHandler.skillFiles.AgilitySkillFile;
 import org.conquestPlugins.conquestMMO.configurationHandler.speciesFiles.AbstractSpeciesFile;
 import org.conquestPlugins.conquestMMO.configurationHandler.speciesFiles.AtlantianFile;
 import org.conquestPlugins.conquestMMO.configurationHandler.speciesFiles.DwarfFile;
@@ -13,24 +14,25 @@ import org.conquestPlugins.conquestMMO.configurationHandler.speciesFiles.ElfFile
 import org.conquestPlugins.conquestMMO.configurationHandler.speciesFiles.HumanFile;
 import org.conquestPlugins.conquestMMO.configurationHandler.speciesFiles.OrcFile;
 import org.conquestPlugins.conquestMMO.configurationHandler.speciesFiles.VampireFile;
+import org.conquestPlugins.conquestMMO.skillsHandler.SkillType;
+import org.conquestPlugins.conquestMMO.skillsHandler.SkillsManager;
+import org.conquestPlugins.conquestMMO.skillsHandler.milestoneModels.AgilityMilestones;
 import org.conquestPlugins.conquestMMO.speciesHandler.SpeciesManager;
 import org.conquestPlugins.conquestMMO.speciesHandler.attributeHandler.SpeciesModel;
+import org.conquestPlugins.conquestMMO.speciesHandler.attributeHandler.SpeciesType;
 
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
  * 🧩	ConfigurationManager
- * Handles configuration, species, and integration lifecycle.
+ * Handles configuration, species, skills, and integration lifecycle.
  * <p>
- * Each configuration file class is responsible for:
- * - Loading itself
- * - Validating itself
- * - Exposing its own configuration data
- * <p>
- * Species configuration files additionally create immutable
- * species models that are registered in memory through SpeciesManager.
+ * Configuration files are loaded and validated before their
+ * resulting runtime models are registered in memory.
  */
 public final class ConfigurationManager {
 
@@ -38,9 +40,10 @@ public final class ConfigurationManager {
 
     private final List<AbstractSpeciesFile> speciesFiles;
 
+    private final AgilitySkillFile agilitySkillFile;
+
     /**
-     * Creates the configuration manager and initializes all
-     * supported species configuration loaders.
+     * Creates the configuration manager and supported configuration loaders.
      */
     public ConfigurationManager() {
         ConquestMMO plugin = ConquestMMO.getInstance();
@@ -61,15 +64,13 @@ public final class ConfigurationManager {
                 new VampireFile(),
                 new AtlantianFile()
         );
+
+        this.agilitySkillFile =
+                new AgilitySkillFile();
     }
 
     /**
-     * Initializes or reloads all configuration files, species models,
-     * and supported integrations.
-     * <p>
-     * Safe to call from:
-     * - onEnable()
-     * - Plugin reload logic
+     * Initializes or reloads all configuration files and runtime models.
      */
     public void initialize() {
         try {
@@ -78,10 +79,7 @@ public final class ConfigurationManager {
             loadCoreConfigurations();
             loadMessageConfigurations();
             loadSpeciesConfigurations();
-
-            // GUI files are optional.
-            // Loaded while testing and perfecting the base GUI handler.
-            // GUIExampleFile.load();
+            loadSkillConfigurations();
 
             setupIntegrations();
 
@@ -96,8 +94,7 @@ public final class ConfigurationManager {
     }
 
     /**
-     * Reloads all configuration files, species models,
-     * and supported integrations.
+     * Reloads all configuration systems.
      */
     public void reload() {
         initialize();
@@ -120,23 +117,50 @@ public final class ConfigurationManager {
     }
 
     /**
-     * Loads all species configuration files, creates their models,
-     * and replaces the active in-memory species registry.
-     * <p>
-     * Every new model is created before the existing registry is cleared.
-     * This prevents a failed reload from leaving SpeciesManager partially
-     * populated with a mixture of old and new models.
+     * Loads enabled species configuration files and replaces
+     * the active species registry.
      */
     private void loadSpeciesConfigurations() {
         log.info("🧬\tLoading species configurations...");
 
-        for (AbstractSpeciesFile speciesFile : speciesFiles) {
+        if (!ConfigFile.isSpeciesSystemEnabled()) {
+            SpeciesManager.clear();
+
+            log.info(
+                    "⏸️\tSpecies system is disabled. "
+                            + "No species models were loaded."
+            );
+
+            return;
+        }
+
+        Set<SpeciesType> enabledSpecies =
+                ConfigFile.getEnabledSpecies();
+
+        List<AbstractSpeciesFile> enabledSpeciesFiles =
+                speciesFiles.stream()
+                        .filter(speciesFile ->
+                                enabledSpecies.contains(
+                                        speciesFile.getExpectedSpeciesType()
+                                )
+                        )
+                        .toList();
+
+        validateEnabledSpeciesFiles(
+                enabledSpecies,
+                enabledSpeciesFiles
+        );
+
+        for (AbstractSpeciesFile speciesFile :
+                enabledSpeciesFiles) {
+
             speciesFile.load();
         }
 
-        List<SpeciesModel> loadedModels = speciesFiles.stream()
-                .map(AbstractSpeciesFile::createModel)
-                .toList();
+        List<SpeciesModel> loadedModels =
+                enabledSpeciesFiles.stream()
+                        .map(AbstractSpeciesFile::createModel)
+                        .toList();
 
         SpeciesManager.clear();
 
@@ -144,38 +168,203 @@ public final class ConfigurationManager {
             SpeciesManager.registerSpecies(speciesModel);
 
             log.info(
-                    getSpeciesEmoji(speciesModel)
+                    getSpeciesEmoji(
+                            speciesModel.getSpeciesType()
+                    )
                             + "\tRegistered "
-                            + formatSpeciesName(speciesModel)
+                            + formatEnumName(
+                            speciesModel.getSpeciesType().name()
+                    )
                             + " species model."
             );
         }
 
-        if (!SpeciesManager.areAllSpeciesLoaded()) {
+        validateRegisteredSpecies(enabledSpecies);
+
+        log.info(
+                "✅\tLoaded "
+                        + SpeciesManager.getLoadedSpeciesCount()
+                        + " enabled species model(s)."
+        );
+    }
+
+    /**
+     * Loads only enabled and currently implemented skill files.
+     * <p>
+     * Skill configurations are built before the current registry
+     * is cleared, preventing failed reloads from erasing valid data.
+     */
+    private void loadSkillConfigurations() {
+        log.info("📚\tLoading skill configurations...");
+
+        if (!ConfigFile.isSkillSystemEnabled()) {
+            SkillsManager.clear();
+
+            log.info(
+                    "⏸️\tSkill system is disabled. "
+                            + "No skill configurations were loaded."
+            );
+
+            return;
+        }
+
+        Set<SkillType> enabledSkills =
+                ConfigFile.getEnabledSkills();
+
+        if (enabledSkills.isEmpty()) {
+            SkillsManager.clear();
+
+            log.warning(
+                    "⚠️\tNo individual skills are enabled."
+            );
+
+            return;
+        }
+
+        AgilityMilestones loadedAgilityMilestones =
+                null;
+
+        /*
+         * Only Agility currently has a completed skill file loader.
+         * Additional skill loaders will be added here as they are built.
+         */
+        if (enabledSkills.contains(SkillType.AGILITY)) {
+            if (!agilitySkillFile.load()) {
+                throw new IllegalStateException(
+                        "Failed to load enabled skill: AGILITY."
+                );
+            }
+
+            if (!agilitySkillFile.isEnabled()) {
+                log.warning(
+                        "⚠️\tAgility is enabled in config.yml, but "
+                                + "skill.enabled is false in Agility.yml. "
+                                + "Agility will not be registered."
+                );
+            } else {
+                loadedAgilityMilestones =
+                        agilitySkillFile.getAgilityMilestones();
+            }
+        }
+
+        /*
+         * Replace the active skill registry only after every implemented
+         * enabled skill file has loaded successfully.
+         */
+        SkillsManager.clear();
+
+        if (loadedAgilityMilestones != null) {
+            SkillsManager.registerSkill(
+                    SkillType.AGILITY,
+                    loadedAgilityMilestones
+            );
+
+            log.info(
+                    "🏃\tRegistered Agility skill configuration."
+            );
+        }
+
+        logUnimplementedEnabledSkills(enabledSkills);
+
+        log.info(
+                "✅\tLoaded "
+                        + SkillsManager.getLoadedSkillCount()
+                        + " implemented skill configuration(s)."
+        );
+    }
+
+    /**
+     * Logs enabled skills that do not yet have configuration loaders.
+     *
+     * @param enabledSkills enabled skills from config.yml
+     */
+    private void logUnimplementedEnabledSkills(
+            Set<SkillType> enabledSkills
+    ) {
+        for (SkillType skillType : enabledSkills) {
+            if (skillType == SkillType.AGILITY) {
+                continue;
+            }
+
+            log.info(
+                    "⏭️\tSkipped "
+                            + formatEnumName(skillType.name())
+                            + ": skill loader is not implemented yet."
+            );
+        }
+    }
+
+    /**
+     * Verifies every enabled species has a file loader.
+     */
+    private void validateEnabledSpeciesFiles(
+            Set<SpeciesType> enabledSpecies,
+            List<AbstractSpeciesFile> enabledFiles
+    ) {
+        if (enabledFiles.size() != enabledSpecies.size()) {
             throw new IllegalStateException(
                     "Expected "
-                            + speciesFiles.size()
-                            + " species models, but registered "
+                            + enabledSpecies.size()
+                            + " enabled species file loader(s), but found "
+                            + enabledFiles.size()
+                            + "."
+            );
+        }
+
+        for (SpeciesType speciesType : enabledSpecies) {
+            boolean hasLoader =
+                    enabledFiles.stream()
+                            .anyMatch(speciesFile ->
+                                    speciesFile.getExpectedSpeciesType()
+                                            == speciesType
+                            );
+
+            if (!hasLoader) {
+                throw new IllegalStateException(
+                        "No species configuration loader exists for "
+                                + speciesType
+                                + "."
+                );
+            }
+        }
+    }
+
+    /**
+     * Verifies the species registry matches enabled species.
+     */
+    private void validateRegisteredSpecies(
+            Set<SpeciesType> enabledSpecies
+    ) {
+        if (SpeciesManager.getLoadedSpeciesCount()
+                != enabledSpecies.size()) {
+
+            throw new IllegalStateException(
+                    "Expected "
+                            + enabledSpecies.size()
+                            + " enabled species model(s), but registered "
                             + SpeciesManager.getLoadedSpeciesCount()
                             + "."
             );
         }
 
-        log.info(
-                "✅\tLoaded "
-                        + SpeciesManager.getLoadedSpeciesCount()
-                        + " species model(s)."
-        );
+        for (SpeciesType speciesType : enabledSpecies) {
+            if (!SpeciesManager.isLoaded(speciesType)) {
+                throw new IllegalStateException(
+                        "Enabled species "
+                                + speciesType
+                                + " was not registered."
+                );
+            }
+        }
     }
 
     /**
      * Gets the log emoji associated with a species.
-     *
-     * @param speciesModel loaded species model
-     * @return species log emoji
      */
-    private String getSpeciesEmoji(SpeciesModel speciesModel) {
-        return switch (speciesModel.getSpeciesType()) {
+    private String getSpeciesEmoji(
+            SpeciesType speciesType
+    ) {
+        return switch (speciesType) {
             case HUMAN -> "🧑";
             case ELF -> "🧝";
             case DWARF -> "⛏️";
@@ -186,23 +375,40 @@ public final class ConfigurationManager {
     }
 
     /**
-     * Formats a species enum value for readable logging.
-     *
-     * @param speciesModel loaded species model
-     * @return formatted species name
+     * Formats an enum constant into a readable name.
      */
-    private String formatSpeciesName(SpeciesModel speciesModel) {
-        String name = speciesModel
-                .getSpeciesType()
-                .name()
-                .toLowerCase();
+    private String formatEnumName(String enumName) {
+        String[] words =
+                enumName
+                        .toLowerCase(Locale.ROOT)
+                        .split("_");
 
-        return Character.toUpperCase(name.charAt(0))
-                + name.substring(1);
+        StringBuilder formattedName =
+                new StringBuilder();
+
+        for (String word : words) {
+            if (word.isEmpty()) {
+                continue;
+            }
+
+            if (!formattedName.isEmpty()) {
+                formattedName.append(' ');
+            }
+
+            formattedName.append(
+                    Character.toUpperCase(word.charAt(0))
+            );
+
+            formattedName.append(
+                    word.substring(1)
+            );
+        }
+
+        return formattedName.toString();
     }
 
     /**
-     * Initializes all supported external integrations.
+     * Initializes supported external integrations.
      */
     private void setupIntegrations() {
         setupPlaceholderAPI();
@@ -212,51 +418,37 @@ public final class ConfigurationManager {
     }
 
     /**
-     * Unregisters and shuts down all supported external integrations.
-     * <p>
-     * Called from the plugin's onDisable().
+     * Unregisters supported integrations.
      */
     public void unregisterIntegrations() {
         log.info("🔌\tUnregistering integrations...");
 
         PlaceHolderAPIManager.unregister();
 
-        // Future integrations:
-        // VaultManager.shutdown();
-
         log.info("✅\tIntegrations unregistered.");
     }
 
     /**
-     * Clears all loaded runtime configuration data.
-     * <p>
-     * Intended to be called during plugin shutdown.
+     * Clears runtime registries during plugin shutdown.
      */
     public void clearRuntimeData() {
-        log.info("🧹\tClearing loaded species models...");
+        log.info("🧹\tClearing runtime models...");
 
         SpeciesManager.clear();
+        SkillsManager.clear();
 
-        log.info("✅\tSpecies models cleared.");
+        log.info(
+                "✅\tSpecies and skill models cleared."
+        );
     }
 
     /**
-     * Initializes PlaceholderAPI integration if enabled.
+     * Initializes PlaceholderAPI when enabled.
      */
     private void setupPlaceholderAPI() {
-        boolean enabled = ConfigFile.isPlaceholderAPIEnabled();
+        boolean enabled =
+                ConfigFile.isPlaceholderAPIEnabled();
 
         PlaceHolderAPIManager.initialize(enabled);
     }
-
-    /**
-     * Future Vault integration setup.
-     */
-
-    /*
-    private void setupVault() {
-        boolean enabled = ConfigFile.isVaultEnabled();
-        VaultManager.initialize(enabled);
-    }
-    */
 }

@@ -1,7 +1,9 @@
 # ===================================================
 # ⚔️ ConquestMMO - Configuration File
 # Controls global plugin behavior, world restrictions,
-# command aliases, external integrations, and GUI settings.
+# command aliases, species, skills, external
+# integrations, and GUI settings.
+#
 # Reloadable at runtime using /conquestmmo reload.
 # ===================================================
 
@@ -10,13 +12,26 @@
 # Used in supported text values such as prefixes,
 # names, lore, and configurable messages.
 # ===================================================
-# ✅ Color Tags: <red>, <green>, <yellow>, <white>, <gray>
-# ✅ Text Styles: <bold>, <italic>, <underlined>, <strikethrough>, <obfuscated>
-# ✅ Gradients: <gradient:#ff0000:#ffff00>text</gradient>
-# ✅ Hex Colors: <#34ebcf>, <#ffaa00>, etc.
-# ✅ Events: <hover:show_text:'hello'>hover me</hover>, <click:run_command:'/warp'>
+# ✅ Color Tags:
+#    <red>, <green>, <yellow>, <white>, <gray>
 #
-# Full syntax: https://docs.advntr.dev/minimessage/format.html
+# ✅ Text Styles:
+#    <bold>, <italic>, <underlined>,
+#    <strikethrough>, <obfuscated>
+#
+# ✅ Gradients:
+#    <gradient:#ff0000:#ffff00>Text</gradient>
+#
+# ✅ Hex Colors:
+#    <#34ebcf>, <#ffaa00>, etc.
+#
+# ✅ Events:
+#    <hover:show_text:'Hello'>
+#    <click:run_command:'/warp'>
+#
+# Documentation:
+# https://docs.advntr.dev/minimessage/format.html
+# ===================================================
 
 # ===================================================
 # ⚙️ GENERAL
@@ -26,22 +41,20 @@ general:
 
   # =================================================
   # 🎨 Chat Prefix
-  # Prefix used before plugin messages.
-  # Supports MiniMessage.
   # =================================================
   chat-prefix: "<dark_gray>[<gold>ConquestMMO<dark_gray>]<gray> "
 
   # =================================================
   # 🌍 World Restrictions
-  # Controls whether plugin features are limited to
-  # specific worlds.
   #
   # enabled:
-  #   false → Plugin features work in all worlds.
-  #   true  → Plugin features only work in allowed-worlds.
+  #   false → Plugin features work in every world.
+  #   true  → Plugin features only work inside the
+  #           configured allowed worlds.
   # =================================================
   world-restrictions:
     enabled: false
+
     allowed-worlds:
       - world
       - world_nether
@@ -50,7 +63,7 @@ general:
 
   # =================================================
   # 🧭 Command Aliases
-  # Aliases for the root plugin command.
+  #
   # These should match plugin.yml.
   # =================================================
   command-aliases:
@@ -60,11 +73,10 @@ general:
 
   # =================================================
   # ⏱️ Cooldowns
-  # Basic anti-spam delays used by command, GUI,
-  # and interaction handlers.
   #
-  # Time values are in milliseconds.
-  # 1000ms = 1 second
+  # All values are milliseconds.
+  #
+  # 1000 = 1 second
   # =================================================
   cooldowns:
     command-delay-ms: 500
@@ -73,66 +85,123 @@ general:
 
   # =================================================
   # 🔔 Update Notifications
-  # Controls whether ConquestMMO checks for new
-  # versions and notifies administrators.
-  #
-  # version-url:
-  #   URL that returns the latest version as plain text.
-  #   Example Spigot format:
-  #   https://api.spigotmc.org/legacy/update.php?resource=123456
-  #
-  # download-url:
-  #   Optional page administrators can click to
-  #   download or review the update.
   # =================================================
   notify-update:
-    enabled: true
+    enabled: false
     notify-on-join: true
     check-interval-minutes: 60
+
+    # Returns latest plugin version.
     version-url: ""
+
+    # Download page.
     download-url: ""
 
 # ===================================================
+# 🧬 SPECIES
+#
+# Controls whether the species system is active and
+# which playable species may be selected.
+#
+# enabled:
+#   false → Species system disabled.
+#   true  → Species system enabled.
+#
+# available:
+#   Controls which species are loaded.
+#
+# Safety:
+#   If every species below is disabled while the
+#   species system remains enabled, HUMAN will be
+#   automatically enabled.
+# ===================================================
+species:
+  enabled: true
+
+  available:
+    human: true
+    dwarf: true
+    elf: true
+    orc: true
+    vampire: true
+    atlantian: true
+
+# ===================================================
+# 📚 SKILLS
+#
+# Controls whether the skill system is active and
+# which skills are loaded.
+#
+# enabled:
+#   false → Disable all skills.
+#   true  → Enable the skill system.
+#
+# available:
+#   Controls which skills are loaded during startup.
+#
+# Disabled skills:
+#   • Their configuration file is not loaded.
+#   • Their milestone model is not created.
+#   • Players cannot gain levels.
+#   • Gameplay effects are disabled.
+#
+# If every skill below is disabled, no skills will
+# be loaded.
+# ===================================================
+skills:
+  enabled: true
+
+  available:
+    agility: true
+    cooking: true
+    durability: true
+    forging: true
+    magic: true
+    mining: true
+    speed: true
+    stamina: true
+    strength: true
+    swimming: true
+    swordsmanship: true
+    woodcutting: true
+
+# ===================================================
 # 🔌 INTEGRATIONS
+#
 # Optional external plugin hooks.
-# These only activate if the dependency is installed
-# and the matching setting is enabled.
 # ===================================================
 integrations:
 
   # =================================================
   # 📘 PlaceholderAPI
-  # Enables PlaceholderAPI parsing in supported text.
   # =================================================
   placeholderapi:
     enabled: true
 
   # =================================================
   # 💰 Vault
-  # Enables economy, permission, and chat-provider hooks
-  # in systems that use Vault features.
   # =================================================
   vault:
     enabled: true
 
 # ===================================================
 # 🧩 GUI
-# Global GUI behavior used by ConquestMMO inventory menus.
+#
+# Global inventory GUI behavior.
 # ===================================================
 gui:
 
   # =================================================
   # 🕒 Idle Timeout
-  # Automatically closes supported GUI menus if the
-  # player has not interacted with them.
+  #
+  # Automatically closes supported menus after a
+  # period of inactivity.
   #
   # timeout-seconds:
-  #   0  → Disable idle timeout.
-  #   60 → Close the menu after 60 seconds without
-  #        supported GUI interaction.
+  #   0 = Disabled
   #
   # check-interval-seconds:
-  #   How often the GUI timeout task checks open menus.
+  #   How often open menus are checked.
   # =================================================
   idle-timeout:
     enabled: true

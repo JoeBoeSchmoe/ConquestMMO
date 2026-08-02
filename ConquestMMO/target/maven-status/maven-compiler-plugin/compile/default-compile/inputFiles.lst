@@ -11,6 +11,7 @@ C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\jav
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\configurationHandler\configurationFiles\messageFiles\UserMessagesFile.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\configurationHandler\ConfigurationManager.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\configurationHandler\integrationFiles\PlaceHolderAPIManager.java
+C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\configurationHandler\skillFiles\AgilitySkillFile.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\configurationHandler\speciesFiles\AbstractSpeciesFile.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\configurationHandler\speciesFiles\AtlantianFile.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\configurationHandler\speciesFiles\DwarfFile.java
@@ -34,6 +35,8 @@ C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\jav
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\guiHandler\guiMenuUtilities\MenuItemBuilder.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\guiHandler\GUITimeoutManager.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\guiHandler\OpenGUIManager.java
+C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\playerHandler\PlayerManager.java
+C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\playerHandler\PlayerModel.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\responseHandler\ComponentSerializerManager.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\responseHandler\MessageDetailsHandler\ActionBarResponseManager.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\responseHandler\MessageDetailsHandler\BossBarResponseManager.java
@@ -45,14 +48,18 @@ C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\jav
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\responseHandler\messageModels\GeneralMessageModels.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\responseHandler\messageModels\UserMessageModels.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\responseHandler\MessageResponseManager.java
+C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\skillsHandler\milestoneModels\AgilityMilestones.java
+C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\skillsHandler\milestoneModels\SkillMilestones.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\skillsHandler\skillAbilities\AbilityTypes.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\skillsHandler\skillAbilities\miningAbilities\VeinMining.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\skillsHandler\skillModels\AgilitySkill.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\skillsHandler\skillModels\CookingSkill.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\skillsHandler\skillModels\MiningSkill.java
+C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\skillsHandler\skillModels\SkillsModel.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\skillsHandler\skillModels\StrengthSkill.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\skillsHandler\skillModels\SwimmingSkill.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\skillsHandler\SkillsManager.java
+C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\skillsHandler\SkillType.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\speciesHandler\attributeHandler\AttributeType.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\speciesHandler\attributeHandler\AttributeValidator.java
 C:\Users\josep\OneDrive\Desktop\ConquestMMO\ConquestMMO\ConquestMMO\src\main\java\org\conquestPlugins\conquestMMO\speciesHandler\attributeHandler\SpeciesModel.java

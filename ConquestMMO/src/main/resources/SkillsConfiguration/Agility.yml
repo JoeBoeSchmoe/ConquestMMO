@@ -1,0 +1,202 @@
+  # =========================================================
+  # 🏃 ConquestMMO - Agility.yml
+  # Defines Agility skill progression and milestone rewards.
+  #
+  # Agility improves:
+  # - Left movement using A
+  # - Right movement using D
+  # - Backward movement using S
+  # - Back-left movement using S + A
+  # - Back-right movement using S + D
+  # - Fall-damage reduction
+  #
+  # Forward movement using W, W + A, and W + D is handled
+  # separately by the Speed skill.
+  # =========================================================
+
+  skill:
+
+    # =======================================================
+    # 🏷️ General
+    # =======================================================
+
+    type: AGILITY
+    enabled: true
+
+    # =======================================================
+    # 📈 Level Limits
+    # =======================================================
+    # minimum-level:
+    #   Lowest valid Agility level.
+    #
+    # maximum-level:
+    #   Highest level players may reach.
+    #
+    # Administrators may increase maximum-level, but matching
+    # milestone rewards should also be added below.
+    # =======================================================
+
+    levels:
+      minimum-level: 0
+      maximum-level: 100
+
+    # =======================================================
+    # 🏆 Milestone Generation
+    # =======================================================
+    # Milestones are generated in four progression tiers:
+    #
+    # Novice:
+    #   Levels 10-30 every 10 levels.
+    #
+    # Intermediate:
+    #   Levels 35-50 every 5 levels.
+    #
+    # Expert:
+    #   Levels 54-70 every 4 levels.
+    #
+    # Master:
+    #   Levels 73-100 every 3 levels.
+    #
+    # Generated milestones:
+    # 10, 20, 30,
+    # 35, 40, 45, 50,
+    # 54, 58, 62, 66, 70,
+    # 73, 76, 79, 82, 85, 88, 91, 94, 97, 100
+    # =======================================================
+
+    milestone-ranges:
+
+      novice:
+        start: 10
+        end: 30
+        interval: 10
+
+      intermediate:
+        start: 35
+        end: 50
+        interval: 5
+
+      expert:
+        start: 54
+        end: 70
+        interval: 4
+
+      master:
+        start: 73
+        end: 100
+        interval: 3
+
+    # =======================================================
+    # 🎁 Milestone Rewards
+    # =======================================================
+    # Every milestone has explicitly configured effects.
+    #
+    # movement-increase-percent:
+    #   Percentage increase applied to A, S, D, S + A,
+    #   and S + D movement.
+    #
+    # fall-damage-reduction-percent:
+    #   Percentage removed from incoming fall damage.
+    #
+    # Examples:
+    #   movement-increase-percent: 5.0
+    #     → 1.05x applicable movement speed
+    #
+    #   fall-damage-reduction-percent: 10.0
+    #     → Player receives 90% of normal fall damage
+    #
+    # These values are total unlocked effects, not increases
+    # added on top of the previous milestone.
+    # =======================================================
+
+    milestones:
+
+      10:
+        movement-increase-percent: 1.0
+        fall-damage-reduction-percent: 2.0
+
+      20:
+        movement-increase-percent: 2.0
+        fall-damage-reduction-percent: 4.0
+
+      30:
+        movement-increase-percent: 3.0
+        fall-damage-reduction-percent: 6.0
+
+      35:
+        movement-increase-percent: 4.0
+        fall-damage-reduction-percent: 8.0
+
+      40:
+        movement-increase-percent: 5.0
+        fall-damage-reduction-percent: 10.0
+
+      45:
+        movement-increase-percent: 6.0
+        fall-damage-reduction-percent: 12.0
+
+      50:
+        movement-increase-percent: 7.0
+        fall-damage-reduction-percent: 14.0
+
+      54:
+        movement-increase-percent: 8.0
+        fall-damage-reduction-percent: 16.0
+
+      58:
+        movement-increase-percent: 9.0
+        fall-damage-reduction-percent: 18.0
+
+      62:
+        movement-increase-percent: 10.0
+        fall-damage-reduction-percent: 20.0
+
+      66:
+        movement-increase-percent: 11.0
+        fall-damage-reduction-percent: 22.0
+
+      70:
+        movement-increase-percent: 12.0
+        fall-damage-reduction-percent: 24.0
+
+      73:
+        movement-increase-percent: 13.0
+        fall-damage-reduction-percent: 26.0
+
+      76:
+        movement-increase-percent: 14.0
+        fall-damage-reduction-percent: 28.0
+
+      79:
+        movement-increase-percent: 15.0
+        fall-damage-reduction-percent: 30.0
+
+      82:
+        movement-increase-percent: 16.0
+        fall-damage-reduction-percent: 32.0
+
+      85:
+        movement-increase-percent: 17.0
+        fall-damage-reduction-percent: 34.0
+
+      88:
+        movement-increase-percent: 18.0
+        fall-damage-reduction-percent: 36.0
+
+      91:
+        movement-increase-percent: 19.0
+        fall-damage-reduction-percent: 38.0
+
+      94:
+        movement-increase-percent: 20.0
+        fall-damage-reduction-percent: 40.0
+
+      97:
+        movement-increase-percent: 21.0
+        fall-damage-reduction-percent: 42.0
+
+      100:
+        movement-increase-percent: 22.0
+        fall-damage-reduction-percent: 44.0
+
+  # End of Agility.yml

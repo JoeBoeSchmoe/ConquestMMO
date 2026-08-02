@@ -48,7 +48,6 @@ public final class ConquestMMO extends JavaPlugin {
         // Future startup systems:
         // registerListeners();
         // initializePlayerData();
-        // initializeSkillSystems();
         // initializeAbilitySystems();
 
         getLogger().info("✅\tConquestMMO fully loaded.");
@@ -58,18 +57,27 @@ public final class ConquestMMO extends JavaPlugin {
     public void onDisable() {
         getLogger().info("📦\tSaving ConquestMMO state...");
 
+        /*
+         * Future player data must be saved before configuration-backed
+         * species and skill models are cleared.
+         */
+        // PlayerDataManager.saveAll();
+
         shutdownReloadableSystems();
         unregisterIntegrations();
+
+        if (configurationManager != null) {
+            configurationManager.clearRuntimeData();
+        }
 
         commandManager = null;
         openGUIManager = null;
         configurationManager = null;
 
         // Future shutdown systems:
-        // Cancel tasks
-        // Save player data
-        // Clear skill managers
-        // Clear ability managers
+        // AbilityManager.clear();
+        // PlayerDataManager.shutdown();
+        // DatabaseManager.shutdown();
 
         instance = null;
 
@@ -80,7 +88,9 @@ public final class ConquestMMO extends JavaPlugin {
      * Initializes all plugin configuration files and integrations.
      */
     private void initializeConfiguration() {
-        configurationManager = new ConfigurationManager();
+        configurationManager =
+                new ConfigurationManager();
+
         configurationManager.initialize();
     }
 
@@ -88,22 +98,26 @@ public final class ConquestMMO extends JavaPlugin {
      * Initializes the plugin GUI access manager.
      */
     private void initializeGUIHandler() {
-        openGUIManager = new OpenGUIManager(this);
+        openGUIManager =
+                new OpenGUIManager(this);
     }
 
     /**
      * Registers the root plugin command and tab completion.
      */
     private void setupCommands() {
-        commandManager = new CommandManager();
+        commandManager =
+                new CommandManager();
 
-        PluginCommand rootCommand = getCommand("conquestmmo");
+        PluginCommand rootCommand =
+                getCommand("conquestmmo");
 
         if (rootCommand == null) {
             getLogger().severe(
                     "❌\tFailed to register command: "
                             + "/conquestmmo is missing from plugin.yml."
             );
+
             return;
         }
 
@@ -122,27 +136,36 @@ public final class ConquestMMO extends JavaPlugin {
      * the shared GUI framework is being transferred and tested.
      */
     private void registerGUIListeners() {
-        getServer().getPluginManager().registerEvents(
-                new GUIExampleListener(),
-                this
-        );
+        getServer()
+                .getPluginManager()
+                .registerEvents(
+                        new GUIExampleListener(),
+                        this
+                );
 
-        getLogger().info("🧩\tRegistered GUI listeners.");
+        getLogger().info(
+                "🧩\tRegistered GUI listeners."
+        );
     }
 
     /**
      * Reloads plugin configuration and all reloadable systems.
      * <p>
-     * This should be called by the ConquestMMO reload command.
+     * Runtime species and skill models are not manually cleared here.
+     * ConfigurationManager replaces them after new configurations
+     * have loaded successfully.
      */
     public void reload() {
-        getLogger().info("🔄\tReloading ConquestMMO...");
+        getLogger().info(
+                "🔄\tReloading ConquestMMO..."
+        );
 
         shutdownReloadableSystems();
         unregisterIntegrations();
 
         if (configurationManager == null) {
-            configurationManager = new ConfigurationManager();
+            configurationManager =
+                    new ConfigurationManager();
         }
 
         configurationManager.initialize();
@@ -154,11 +177,12 @@ public final class ConquestMMO extends JavaPlugin {
         UpdateManager.initialize();
 
         // Future reload systems:
-        // reloadSkillSystems();
         // reloadAbilitySystems();
-        // reloadListeners();
+        // reloadPlayerSettings();
 
-        getLogger().info("✅\tConquestMMO reload complete.");
+        getLogger().info(
+                "✅\tConquestMMO reload complete."
+        );
     }
 
     /**
