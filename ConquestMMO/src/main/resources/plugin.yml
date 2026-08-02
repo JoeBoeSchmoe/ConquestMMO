@@ -1,4 +1,89 @@
-name: ConquestMMO
-version: '1.0'
+# ===================================================
+# ⚔️ ConquestMMO - plugin.yml
+# Metadata, command routing, dependency hints, and permissions.
+# Required by Paper for loading the plugin.
+# ===================================================
+
+name: ${project.name}
+version: '${project.version}'
 main: org.conquestPlugins.conquestMMO.ConquestMMO
-api-version: '1.21'
+api-version: '26.2'
+
+authors: [Conquest Coder]
+description: MMO progression, skills, abilities, classes, and character systems for ConquestLand.
+prefix: ConquestMMO
+load: POSTWORLD
+
+# ===================================================
+# 🔌 Optional Dependencies
+# These plugins are not required for startup.
+# If present, they load before ConquestMMO so integrations can initialize safely.
+# ===================================================
+softdepend:
+  - Vault
+  - PlaceholderAPI
+
+# ===================================================
+# 🧭 Commands
+# Register only the root command here.
+# Subcommands should be routed through CommandManager.java.
+# ===================================================
+commands:
+  conquestmmo:
+    description: Root command for ConquestMMO.
+    usage: /<command> help
+    aliases: [cmmo, mmo]
+    permission: conquestmmo.user.basecommand
+
+# ===================================================
+# 🔐 Permissions
+# Keep the permission structure small and scalable.
+# Add feature-specific permissions when those systems are implemented.
+# ===================================================
+permissions:
+  conquestmmo.user.basecommand:
+    description: Access to the main ConquestMMO command.
+    default: true
+
+  conquestmmo.user.help:
+    description: Access to /conquestmmo help.
+    default: true
+
+  conquestmmo.user.*:
+    description: Grants all standard ConquestMMO user permissions.
+    default: true
+    children:
+      conquestmmo.user.basecommand: true
+      conquestmmo.user.help: true
+
+  conquestmmo.admin:
+    description: Base permission for ConquestMMO admin features.
+    default: op
+
+  conquestmmo.admin.help:
+    description: Access to /conquestmmo admin help.
+    default: op
+
+  conquestmmo.admin.reload:
+    description: Allows reloading ConquestMMO configuration files.
+    default: op
+
+  conquestmmo.admin.notify.update:
+    description: Allows update notifications for ConquestMMO.
+    default: op
+
+  conquestmmo.admin.*:
+    description: Grants all ConquestMMO admin permissions.
+    default: op
+    children:
+      conquestmmo.admin: true
+      conquestmmo.admin.help: true
+      conquestmmo.admin.reload: true
+      conquestmmo.admin.notify.update: true
+
+  conquestmmo.*:
+    description: Grants all ConquestMMO permissions.
+    default: op
+    children:
+      conquestmmo.user.*: true
+      conquestmmo.admin.*: true

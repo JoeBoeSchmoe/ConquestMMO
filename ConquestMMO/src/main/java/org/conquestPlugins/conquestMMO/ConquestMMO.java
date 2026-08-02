@@ -15,4 +15,3 @@ public final class ConquestMMO extends JavaPlugin {
         // Plugin shutdown logic
     }
 }
-s
